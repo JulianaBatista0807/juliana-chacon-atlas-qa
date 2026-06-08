@@ -1,0 +1,26 @@
+{
+  "name": "0-atlas-desafio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JulianaBatista0807/juliana-chacon-atlas-qa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/JulianaBatista0807/juliana-chacon-atlas-qa/issues"
+  },
+  "homepage": "https://github.com/JulianaBatista0807/juliana-chacon-atlas-qa#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.2"
+  }
+}
