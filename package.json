@@ -6,7 +6,9 @@
   "directories": {
     "test": "test"
   },
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/JulianaBatista0807/juliana-chacon-atlas-qa.git"
@@ -20,6 +22,7 @@
   },
   "homepage": "https://github.com/JulianaBatista0807/juliana-chacon-atlas-qa#readme",
   "devDependencies": {
+    "@faker-js/faker": "^10.4.0",
     "@playwright/test": "^1.60.0",
     "@types/node": "^25.9.2"
   }
