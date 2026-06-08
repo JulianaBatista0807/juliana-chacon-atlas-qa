@@ -1,34 +1,41 @@
 import test, { expect } from "@playwright/test";
+import { RegisterPage } from "../pages/RegisterPage";
+import { Account, generateUniqueAccount } from "../pages/UserHelpers";
 
 test.describe("Testes de cadastramento", () => {
+  let registerPage: RegisterPage;
+  let account: Account;
+
   test.beforeEach(({ page }) => {
-    page.goto("https://parabank.parasoft.com/parabank/index.html");
+    account = generateUniqueAccount();
+    registerPage = new RegisterPage(page, account);
+    registerPage.navigateToRegisterPage();
   });
 
-  test("Navigate to the registration page", async ({ page }) => {
-    await page.getByRole("link", { name: "Register" }).click();
-    await expect(page.url()).toContain("register.htm");
+  test("Deve cadastrar um novo usuário com sucesso", async ({ page }) => {
     await expect(
       page.getByRole("heading", { name: "Signing up is easy!" }),
     ).toBeVisible();
 
-    await page.locator("id=customer.firstName").fill("Juliana");
-    await page.locator("id=customer.lastName").fill("Chacon");
-    await page
-      .locator("id=customer.address.street")
-      .fill("Av. Epitacio Pessoa");
-    await page.locator("id=customer.address.city").fill("João Pessoa");
-    await page.locator("id=customer.address.state").fill("PB");
-    await page.locator("id=customer.address.zipCode").fill("58030-000");
-    await page.locator("id=customer.phoneNumber").fill("83999999999");
-    await page.locator("id=customer.ssn").fill("123456789");
-    await page.locator("id=customer.username").fill("julianachacon");
-    await page.locator("id=customer.password").fill("teste123");
-    await page.locator("id=repeatedPassword").fill("teste123");
+    await registerPage.fillRegistrationForm();
+    await registerPage.register();
 
-    await page.getByRole("button", { name: "Register" }).click();
     await expect(
-      page.getByRole("heading", { name: "Wellcome julianachacon" }),
+      page.getByRole("heading", { name: `Welcome ${account.username}` }),
     ).toBeVisible();
+  });
+
+  test("Deve falhar ao tentar cadastrar um usuario sem nome", async ({
+    page,
+  }) => {
+    await expect(
+      page.getByRole("heading", { name: "Signing up is easy!" }),
+    ).toBeVisible();
+
+    await registerPage.fillRegistrationForm();
+    await page.locator("id=customer.firstName").fill("");
+    await registerPage.register();
+
+    await expect(page.getByText("First name is required.")).toBeVisible();
   });
 });
