@@ -16,6 +16,7 @@ export type Account = {
 } & User;
 
 export function generateUniqueAccount(): Account {
+  const timestamp = Date.now();
   return {
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),
@@ -26,6 +27,6 @@ export function generateUniqueAccount(): Account {
     phoneNumber: faker.phone.number(),
     ssn: faker.number.int({ min: 100000000, max: 999999999 }).toString(),
     password: faker.internet.password(),
-    username: `${faker.internet.username()}_${Date.now()}`,
+    username: `${faker.internet.username()}_${timestamp}`,
   };
 }
