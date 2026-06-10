@@ -27,4 +27,45 @@ test.describe('Testes de Transferência Bancária', () => {
     await expect(page.getByRole('heading', { name: 'Transfer Complete!' })).toBeVisible();
     await expect(page.locator('text=has been transferred from account')).toBeVisible();
   });
+
+  test('Deve permitir transferência com valor zerado (Comportamento Atual / Bug)', async ({ page }) => {
+    await transferPage.navigate();
+
+    await transferPage.transferir('0'); 
+
+    await expect(page.getByRole('heading', { name: 'Transfer Complete!' })).toBeVisible();
+    await expect(page.locator('text=$0.00 has been transferred')).toBeVisible();
+  });
+
+
+  test('Deve permitir transferência mesmo com saldo insuficiente (Comportamento Atual / Bug)', async ({ page }) => {
+    await transferPage.navigate();
+
+    await transferPage.transferir('9999999'); 
+
+    await expect(page.getByRole('heading', { name: 'Transfer Complete!' })).toBeVisible();
+    await expect(page.locator('text=$9999999.00 has been transferred')).toBeVisible();
+  });
+
+  test('Deve exibir erro interno ao tentar transferir com campo de valor vazio', async ({ page }) => {
+    await transferPage.navigate();
+
+    await transferPage.transferir(''); 
+
+    await expect(page.getByRole('heading', { name: 'Error!' })).toBeVisible();
+    await expect(page.locator('text=An internal error has occurred and has been logged.')).toBeVisible();
+    
+    await expect(page.getByRole('heading', { name: 'Transfer Complete!' })).not.toBeVisible();
+  });
+
+  test('Deve exibir erro interno ao tentar transferir com caracteres alfabéticos)', async ({ page }) => {
+    await transferPage.navigate();
+
+    await transferPage.transferir('textoInvalido'); 
+
+    await expect(page.getByRole('heading', { name: 'Error!' })).toBeVisible();
+    await expect(page.locator('text=An internal error has occurred and has been logged.')).toBeVisible();
+    
+    await expect(page.getByRole('heading', { name: 'Transfer Complete!' })).not.toBeVisible();
+  });
 });
