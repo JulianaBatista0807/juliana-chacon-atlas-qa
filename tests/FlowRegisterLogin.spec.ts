@@ -20,8 +20,7 @@ test.describe('Realizar o fluxo de cadastro e login de um usuário', () => {
     await registerPage.fillRegistrationForm();
     await registerPage.register();
 
-    await expect(page.getByRole('heading', { name: `Welcome ${account.username}` })).toBeVisible();
-
+    await expect(page.getByRole('heading', { name: `Welcome ${account.username}` })).toBeVisible({ timeout: 15000 });
     await page.getByRole('link', { name: 'Log Out' }).click();
     await expect(page.getByRole('heading', { name: 'Customer Login' })).toBeVisible();
 

@@ -10,7 +10,7 @@ export class LoginPage {
     this.inputUsername = page.locator('input[name="username"]');
     this.inputSenha = page.locator('input[name="password"]');
     this.botaoEntrar = page.getByRole('button', { name: 'Log In' });
-    this.errorMessage = page.locator(".alert-danger");
+    this.errorMessage = page.locator(".danger");
   }
 
   async navegar() {

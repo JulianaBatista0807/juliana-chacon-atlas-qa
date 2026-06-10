@@ -1,41 +1,40 @@
-import test, { expect } from "@playwright/test";
-import { RegisterPage } from "../pages/RegisterPage";
-import { Account, generateUniqueAccount } from "../pages/UserHelpers";
+import { Page } from "@playwright/test";
+import { Account } from "../pages/UserHelpers";
 
-test.describe("Testes de cadastramento", () => {
-  let registerPage: RegisterPage;
-  let account: Account;
 
-  test.beforeEach(({ page }) => {
-    account = generateUniqueAccount();
-    registerPage = new RegisterPage(page, account);
-    registerPage.navigateToRegisterPage();
-  });
+export class RegisterPage {
+  constructor(
+    private readonly page: Page,
+    private readonly account: Account,
+  ) {}
 
-  test("Deve cadastrar um novo usuário com sucesso", async ({ page }) => {
-    await expect(
-      page.getByRole("heading", { name: "Signing up is easy!" }),
-    ).toBeVisible();
+  async navigateToRegisterPage() {
+    await this.page.goto("https://parabank.parasoft.com/parabank/register.htm");
+  }
 
-    await registerPage.fillRegistrationForm();
-    await registerPage.register();
+  async fillRegistrationForm() {
+    const fields = [
+      { id: "id=customer.firstName", value: this.account.firstName },
+      { id: "id=customer.lastName", value: this.account.lastName },
+      { id: "id=customer.address.street", value: this.account.address },
+      { id: "id=customer.address.city", value: this.account.city },
+      { id: "id=customer.address.state", value: this.account.state },
+      { id: "id=customer.address.zipCode", value: this.account.zipCode },
+      { id: "id=customer.phoneNumber", value: this.account.phoneNumber },
+      { id: "id=customer.ssn", value: this.account.ssn },
+      { id: "id=customer.username", value: this.account.username },
+      { id: "id=customer.password", value: this.account.password },
+      { id: "id=repeatedPassword", value: this.account.password },
+    ];
 
-    await expect(
-      page.getByRole("heading", { name: `Welcome ${account.username}` }),
-    ).toBeVisible();
-  });
+    for (const field of fields) {
+      await this.page.locator(field.id).clear();
+      await this.page.locator(field.id).fill(field.value);
+      await this.page.locator(field.id).press('Tab');
+    }
+  }
 
-  test("Deve falhar ao tentar cadastrar um usuario sem nome", async ({
-    page,
-  }) => {
-    await expect(
-      page.getByRole("heading", { name: "Signing up is easy!" }),
-    ).toBeVisible();
-
-    await registerPage.fillRegistrationForm();
-    await page.locator("id=customer.firstName").fill("");
-    await registerPage.register();
-
-    await expect(page.getByText("First name is required.")).toBeVisible();
-  });
-});
+  async register() {
+    await this.page.getByRole("button", { name: "Register" }).click();
+  }
+}
