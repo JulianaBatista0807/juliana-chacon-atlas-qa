@@ -4,6 +4,15 @@ Bem-vindo(a) ao repositório do meu desafio técnico para a vaga de Quality Engi
 
 Este projeto compreende o diagnóstico de qualidade, análise de regras de negócio e a automação de fluxos críticos da plataforma ParaBank.
 
+---
+
+### ⚠️ Status do Ambiente e Impacto nos Testes (10/06/2026)
+Informo aos avaliadores que, em 10/06/2026, o ParaBank realizou uma atualização significativa em sua plataforma para o "ParaBank 2.0". 
+
+Devido a essas mudanças estruturais recentes no ambiente de demonstração, **a suíte de testes automatizados sofreu impactos de seletividade**, exigindo ajustes nos mapeamentos. Por conta disso, priorizei a atualização integral dos **Testes Manuais com evidências atualizadas** que refletem o novo cenário do sistema. 
+
+Para mais detalhes sobre as mudanças realizadas pela equipe de desenvolvimento do ParaBank, consulte o [registro oficial de notícias da plataforma](https://parabank.parasoft.com/parabank/news.htm#6).
+
 ## 📄 Documentação e Relatórios Técnicos
 
 Aqui estão os documentos detalhando meu diagnóstico, o planejamento dos testes manuais e a análise técnica:
