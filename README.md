@@ -4,7 +4,14 @@ Bem-vindo(a) ao repositório do meu desafio técnico para a vaga de Quality Engi
 
 Este projeto compreende o diagnóstico de qualidade, análise de regras de negócio e a automação de fluxos críticos da plataforma ParaBank.
 
-> **⚠️ Atenção Avaliadores:** Além do código de automação, por favor, não deixem de conferir os arquivos de **Relatório Técnico parabank** e o **Documento de casos de testes manuais** presentes neste repositório. Neles, detalho toda a minha linha de raciocínio, planejamento de testes, mapeamento de falhas e sugestões de melhoria para o produto.
+## 📄 Documentação e Relatórios Técnicos
+
+Aqui estão os documentos detalhando meu diagnóstico, o planejamento dos testes manuais e a análise técnica:
+
+- [📊 Relatório Técnico de Qualidade (Markdown)](RELATORIO-QA-PARABANK.md)
+- [📋 Documento de Casos de Teste Manuais (PDF)](Documentos%20de%20casos%20de%20teste%20manuais%20-%20parabank.pdf)
+- [📑 Relatório Consolidado Final (PDF)](Relatorio_ParaBank_Juliana_Chacon.pdf)
+
 
 ## 📋 Diagnóstico e Planejamento de Testes
 
